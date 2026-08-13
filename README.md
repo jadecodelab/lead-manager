@@ -12,6 +12,49 @@ table, edit status, delete, and filter by status.
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/01-initial-load.png" width="420" alt="Initial page load showing the leads table"><br>
+      <sub><b>Initial load</b></sub><br>
+      <sub>Leads table populated on page load</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/02-form-filled.png" width="420" alt="Add Lead form filled out with sample data"><br>
+      <sub><b>Add a lead</b></sub><br>
+      <sub>Form filled out, ready to submit</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/03-invalid-form-empty.png" width="420" alt="Form validation error for empty required fields"><br>
+      <sub><b>Client-side validation</b></sub><br>
+      <sub>Empty fields are caught before hitting the API</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/04-invalid-form-bad-email.png" width="420" alt="Form validation error for an invalid email format"><br>
+      <sub><b>Backend validation</b></sub><br>
+      <sub>Bad email format is rejected by the API and surfaced in the form</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/05-status-filter.png" width="420" alt="Leads table filtered to a single status"><br>
+      <sub><b>Filter by status</b></sub><br>
+      <sub>Table narrowed to leads matching the selected status</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/06-delete-confirm.png" width="420" alt="Delete button in its Confirm state"><br>
+      <sub><b>Delete confirmation</b></sub><br>
+      <sub>First click arms the delete; a second click confirms it</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Running it
 
 Requires Node.js 22.5+ (for `node:sqlite`).
