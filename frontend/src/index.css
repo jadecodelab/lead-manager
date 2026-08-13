@@ -1,4 +1,288 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+
+  --text-heading: #0f1115;
+  --text-body: #4b5563;
+  --text-muted: #6b7280;
+
+  --border: #d8dce2;
+  --border-focus: #9ca3af;
+  --placeholder: #9ca3af;
+
+  --primary: #18283f;
+  --primary-hover: #0f1b2d;
+  --primary-ring: rgba(15, 27, 45, 0.14);
+
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-ring: rgba(220, 38, 38, 0.18);
+
+  --status-new-bg: #dbeafe;
+  --status-new-text: #1e40af;
+  --status-contacted-bg: #fef3c7;
+  --status-contacted-text: #92400e;
+  --status-qualified-bg: #dcfce7;
+  --status-qualified-text: #166534;
+  --status-not-interested-bg: #e5e7eb;
+  --status-not-interested-text: #4b5563;
+
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-body);
+}
+
+#root > div {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
+}
+
+/* Lead form card */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background: var(--card);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+input[type="text"] {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--text-heading);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+input[type="text"]::placeholder {
+  color: var(--placeholder);
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+form [role="alert"] {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  align-self: flex-start;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+button[type="submit"]:hover {
+  background: var(--primary-hover);
+}
+
+button[type="submit"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+button[type="button"] {
+  background: #fff;
+  color: var(--text-body);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+button[type="button"]:hover {
+  background: var(--bg);
+  border-color: var(--border-focus);
+}
+
+/* Delete button in its "Confirm?" state stays focused (see LeadTable's
+   onBlur-to-revert logic), so :focus doubles as the confirm-state hook.
+   Filled danger color reads as more serious than the outlined default. */
+button[type="button"]:focus {
+  outline: none;
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--danger-ring);
+}
+
+button[type="button"]:focus:hover {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+
+/* Selects (base style; the status filter uses this as-is) */
+select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--text-heading);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+#root > div > select {
+  display: block;
+  margin-bottom: 1.75rem;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+thead th {
+  text-align: left;
+  padding: 0.85rem 1.25rem;
+  background: #fafafb;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+tbody td {
+  padding: 0.8rem 1.25rem;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 0.88rem;
+  color: var(--text-heading);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: #fafafb;
+}
+
+/* Status pill: the per-row select, styled as a colored badge */
+table select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.3rem 1.75rem 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: #e5e7eb;
+  color: var(--text-body);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.55rem center;
+  background-size: 0.65rem;
+}
+
+table select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+table select:has(option[value="New"]:checked) {
+  background-color: var(--status-new-bg);
+  color: var(--status-new-text);
+}
+
+table select:has(option[value="Contacted"]:checked) {
+  background-color: var(--status-contacted-bg);
+  color: var(--status-contacted-text);
+}
+
+table select:has(option[value="Qualified"]:checked) {
+  background-color: var(--status-qualified-bg);
+  color: var(--status-qualified-text);
+}
+
+table select:has(option[value="Not Interested"]:checked) {
+  background-color: var(--status-not-interested-bg);
+  color: var(--status-not-interested-text);
+}
+
+/* Loading / empty states */
+#root > div > p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 1.75rem;
+  text-align: center;
+  background: var(--card);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card);
 }
