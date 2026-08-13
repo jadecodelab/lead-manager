@@ -1,4 +1,6 @@
-function LeadTable({ leads, loading }) {
+const STATUS_OPTIONS = ['New', 'Contacted', 'Qualified', 'Not Interested'];
+
+function LeadTable({ leads, loading, onStatusChange }) {
   if (loading) {
     return <p>Loading leads...</p>;
   }
@@ -23,7 +25,18 @@ function LeadTable({ leads, loading }) {
             <td>{lead.name}</td>
             <td>{lead.company}</td>
             <td>{lead.email}</td>
-            <td>{lead.status}</td>
+            <td>
+              <select
+                value={lead.status}
+                onChange={(event) => onStatusChange(lead.id, event.target.value)}
+              >
+                {STATUS_OPTIONS.map((status) => (
+                  <option key={status} value={status}>
+                    {status}
+                  </option>
+                ))}
+              </select>
+            </td>
           </tr>
         ))}
       </tbody>
