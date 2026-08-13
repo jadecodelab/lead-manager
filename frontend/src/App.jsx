@@ -1,18 +1,21 @@
 import { useEffect, useState } from 'react';
 import LeadForm from './components/LeadForm.jsx';
 import LeadTable from './components/LeadTable.jsx';
+import StatusFilter from './components/StatusFilter.jsx';
 import { getLeads, updateLead, deleteLead } from './api.js';
 
 function App() {
   const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [statusFilter, setStatusFilter] = useState('All');
 
   useEffect(() => {
-    getLeads()
+    setLoading(true);
+    getLeads(statusFilter === 'All' ? undefined : statusFilter)
       .then(setLeads)
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, []);
+  }, [statusFilter]);
 
   function handleLeadCreated(lead) {
     setLeads((prev) => [lead, ...prev]);
@@ -42,6 +45,7 @@ function App() {
     <div>
       <h1>Lead Manager</h1>
       <LeadForm onLeadCreated={handleLeadCreated} />
+      <StatusFilter value={statusFilter} onChange={setStatusFilter} />
       <LeadTable
         leads={leads}
         loading={loading}
