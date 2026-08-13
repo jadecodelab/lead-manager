@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import LeadForm from './components/LeadForm.jsx';
 import LeadTable from './components/LeadTable.jsx';
-import { getLeads, updateLead } from './api.js';
+import { getLeads, updateLead, deleteLead } from './api.js';
 
 function App() {
   const [leads, setLeads] = useState([]);
@@ -29,6 +29,15 @@ function App() {
     }
   }
 
+  async function handleDelete(id) {
+    try {
+      await deleteLead(id);
+      setLeads((prev) => prev.filter((lead) => lead.id !== id));
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
   return (
     <div>
       <h1>Lead Manager</h1>
@@ -37,6 +46,7 @@ function App() {
         leads={leads}
         loading={loading}
         onStatusChange={handleStatusChange}
+        onDelete={handleDelete}
       />
     </div>
   );

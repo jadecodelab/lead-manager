@@ -1,12 +1,31 @@
+import { useState } from 'react';
+
 const STATUS_OPTIONS = ['New', 'Contacted', 'Qualified', 'Not Interested'];
 
-function LeadTable({ leads, loading, onStatusChange }) {
+function LeadTable({ leads, loading, onStatusChange, onDelete }) {
+  const [pendingDeleteId, setPendingDeleteId] = useState(null);
+
   if (loading) {
     return <p>Loading leads...</p>;
   }
 
   if (leads.length === 0) {
     return <p>No leads yet.</p>;
+  }
+
+  function handleDeleteClick(id) {
+    if (pendingDeleteId === id) {
+      setPendingDeleteId(null);
+      onDelete(id);
+    } else {
+      setPendingDeleteId(id);
+    }
+  }
+
+  function handleDeleteBlur(id) {
+    if (pendingDeleteId === id) {
+      setPendingDeleteId(null);
+    }
   }
 
   return (
@@ -17,6 +36,7 @@ function LeadTable({ leads, loading, onStatusChange }) {
           <th>Company</th>
           <th>Email</th>
           <th>Status</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -36,6 +56,15 @@ function LeadTable({ leads, loading, onStatusChange }) {
                   </option>
                 ))}
               </select>
+            </td>
+            <td>
+              <button
+                type="button"
+                onClick={() => handleDeleteClick(lead.id)}
+                onBlur={() => handleDeleteBlur(lead.id)}
+              >
+                {pendingDeleteId === lead.id ? 'Confirm?' : 'Delete'}
+              </button>
             </td>
           </tr>
         ))}
