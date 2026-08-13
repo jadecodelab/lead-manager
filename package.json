@@ -1,0 +1,14 @@
+{
+  "name": "lead-manager",
+  "version": "1.0.0",
+  "description": "Lead Manager REST API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
